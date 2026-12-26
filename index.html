@@ -301,9 +301,8 @@ function addMessage(role, text, save = true) {
   chat.scrollTop = chat.scrollHeight;
 
   if (save) {
-    history.push({ role, text });
-    history = history.slice(-100);
-    localStorage.setItem("jarvis_history", JSON.stringify(history));
+  history.push({ role, text });
+saveMemory();
   }
 }
 
