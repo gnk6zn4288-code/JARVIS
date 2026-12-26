@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a12">
+<title>J.A.R.V.I.S. | Dhurandhar Industries</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cyan: #36dfff;
+  --bg: #050a12;
+  --panel: #0b1421;
+  --muted: #7892a8;
+}
+
+body {
+  background: var(--bg);
+  color: #eafaff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+  max-width: 850px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 5%, #10344b55, transparent 55%),
+    var(--bg);
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #1b4053;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 19px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.subtitle {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.status {
+  color: #54e9ae;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.reactor-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 0 14px;
+}
+
+.reactor {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 18px #36dfff66, inset 0 0 22px #36dfff44;
+  display: grid;
+  place-items: center;
+  position: relative;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.reactor::before,
+.reactor::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #36dfff88;
+  border-radius: 50%;
+}
+
+.reactor::before {
+  inset: -9px;
+}
+
+.reactor::after {
+  inset: 9px;
+}
+
+.core {
+  width: 38px;
+  height: 38px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--cyan);
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 35px #36dfff99;
+  }
+}
+
+.system-label {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  max-width: 88%;
+  padding: 13px 15px;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.jarvis {
+  align-self: flex-start;
+  background: #0c1d2b;
+  border: 1px solid #1a526b;
+  border-top-left-radius: 3px;
+}
+
+.user {
+  align-self: flex-end;
+  background: #10374a;
+  border: 1px solid #247b9b;
+  border-top-right-radius: 3px;
+}
+
+.label {
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.typing {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px;
+}
+
+.composer {
+  padding: 13px;
+  padding-bottom: max(13px, env(safe-area-inset-bottom));
+  border-top: 1px solid #1b4053;
+  display: flex;
+  gap: 9px;
+  background: #07101b;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #23475b;
+  background: #0c1926;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: var(--cyan);
+}
+
+button {
+  border: none;
+  background: var(--cyan);
+  color: #031019;
+  font-weight: 800;
+  padding: 0 19px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+footer {
+  text-align: center;
+  padding: 7px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #496174;
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="brand">J.A.R.V.I.S.</div>
+    <div class="subtitle">DHURANDHAR INDUSTRIES</div>
+  </div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="reactor-area">
+  <div class="reactor">
+    <div class="core"></div>
+  </div>
+  <div class="system-label">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+</section>
+
+<main id="chat">
+  <div class="message jarvis">
+    <div class="label">J.A.R.V.I.S.</div>
+    Good day, Sir. JARVIS interface is operational.
+
+    My conversational intelligence module is currently in prototype mode. How may I assist?
+  </div>
+</main>
+
+<div class="composer">
+  <input id="input" type="text" placeholder="Message JARVIS..." autocomplete="off">
+  <button id="send">SEND</button>
+</div>
+
+<footer>DHURANDHAR INDUSTRIES · JARVIS 1.0</footer>
+
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+
+let history = [];
+
+try {
+  history = JSON.parse(localStorage.getItem("jarvis_history") || "[]");
+} catch {
+  history = [];
+}
+
+function addMessage(role, text, save = true) {
+  const box = document.createElement("div");
+  box.className = "message " + role;
+
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = role === "user" ? "YOU" : "J.A.R.V.I.S.";
+
+  const content = document.createElement("div");
+  content.textContent = text;
+
+  box.append(label, content);
+  chat.appendChild(box);
+  chat.scrollTop = chat.scrollHeight;
+
+  if (save) {
+    history.push({ role, text });
+    history = history.slice(-100);
+    localStorage.setItem("jarvis_history", JSON.stringify(history));
+  }
+}
+
+function restoreHistory() {
+  if (!history.length) return;
+
+  chat.innerHTML = "";
+
+  history.forEach(message => {
+    addMessage(message.role, message.text, false);
+  });
+}
+
+function respond(message) {
+  const text = message.toLowerCase().trim();
+
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(text)) {
+    return "Good day, Sir. What shall we work on?";
+  }
+
+  if (text.includes("your name") || text.includes("who are you")) {
+    return "I am J.A.R.V.I.S., your personal assistant interface, developed under Dhurandhar Industries.";
+  }
+
+  if (text.includes("how are you")) {
+    return "All systems are operational, Sir. Thank you for asking.";
+  }
+
+  if (text.includes("time")) {
+    return "The current device time is " + new Date().toLocaleTimeString() + ".";
+  }
+
+  if (text.includes("date") || text.includes("today")) {
+    return "Today's date is " + new Date().toLocaleDateString() + ".";
+  }
+
+  if (text.includes("help")) {
+    return "I can currently handle basic greetings, identity questions, the device time and date. My full AI engine has not yet been connected.";
+  }
+
+  if (text.includes("apex")) {
+    return "APEX MUSIC is another Dhurandhar Industries project. A rather successful first deployment, Sir.";
+  }
+
+  if (text.includes("thank")) {
+    return "You're most welcome, Sir.";
+  }
+
+  if (text.includes("bye") || text.includes("goodnight")) {
+    return "Until next time, Sir.";
+  }
+
+  if (text.includes("jarvis")) {
+    return "At your service, Sir. However, my full conversational AI engine is still awaiting integration.";
+  }
+
+  return "I understand that you're saying: \"" + message + "\". However, my AI engine has not yet been connected, so I cannot reliably interpret or answer that request. I would rather admit that than invent an answer, Sir.";
+}
+
+function showTyping() {
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.id = "typing";
+  typing.textContent = "J.A.R.V.I.S. is processing...";
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping() {
+  const typing = document.getElementById("typing");
+  if (typing) typing.remove();
+}
+
+function handleSend() {
+  const message = input.value.trim();
+  if (!message) return;
+
+  input.value = "";
+  addMessage("user", message);
+
+  showTyping();
+
+  setTimeout(() => {
+    removeTyping();
+    addMessage("jarvis", respond(message));
+  }, 500);
+}
+
+send.addEventListener("click", handleSend);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") handleSend();
+});
+
+restoreHistory();
+</script>
+
+</body>
+</html>
