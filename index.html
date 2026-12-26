@@ -303,8 +303,6 @@ function addMessage(role, text, save = true) {
   if (save) {
   history.push({ role, text });
 saveMemory();
-  }
-}
 
 function restoreHistory() {
   if (!history.length) return;
