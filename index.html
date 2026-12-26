@@ -284,6 +284,35 @@ function saveMemory() {
 }
 
 loadMemory();
+let facts = {};
+
+function loadFacts() {
+  try {
+    const saved = localStorage.getItem("jarvis_facts");
+    facts = saved ? JSON.parse(saved) : {};
+
+    if (!facts || typeof facts !== "object" || Array.isArray(facts)) {
+      facts = {};
+    }
+  } catch {
+    facts = {};
+  }
+}
+
+function saveFacts() {
+  localStorage.setItem("jarvis_facts", JSON.stringify(facts));
+}
+
+function rememberFact(category, value) {
+  facts[category.toLowerCase().trim()] = value.trim();
+  saveFacts();
+}
+
+function recallFact(category) {
+  return facts[category.toLowerCase().trim()] || null;
+}
+
+loadFacts();
 
 function addMessage(role, text, save = true) {
   const box = document.createElement("div");
