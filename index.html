@@ -265,11 +265,25 @@ const send = document.getElementById("send");
 
 let history = [];
 
-try {
-  history = JSON.parse(localStorage.getItem("jarvis_history") || "[]");
-} catch {
-  history = [];
+function loadMemory() {
+  try {
+    const saved = localStorage.getItem("jarvis_history");
+    history = saved ? JSON.parse(saved) : [];
+
+    if (!Array.isArray(history)) {
+      history = [];
+    }
+  } catch (error) {
+    history = [];
+  }
 }
+
+function saveMemory() {
+  history = history.slice(-100);
+  localStorage.setItem("jarvis_history", JSON.stringify(history));
+}
+
+loadMemory();
 
 function addMessage(role, text, save = true) {
   const box = document.createElement("div");
